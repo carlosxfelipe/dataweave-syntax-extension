@@ -1,0 +1,42 @@
+{
+  "name": "dataweave-syntax",
+  "displayName": "DataWeave Syntax Highlighting",
+  "description": "Syntax highlighting for MuleSoft DataWeave (.dwl) files.",
+  "version": "0.0.1",
+  "publisher": "carlosxfelipe",
+  "author": "Carlos Felipe Araújo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carlosxfelipe/dataweave-syntax-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "dataweave",
+        "aliases": [
+          "DataWeave",
+          "dataweave",
+          "dwl"
+        ],
+        "extensions": [
+          ".dwl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dataweave",
+        "scopeName": "source.dataweave",
+        "path": "./syntaxes/dataweave.tmLanguage.json"
+      }
+    ]
+  }
+}

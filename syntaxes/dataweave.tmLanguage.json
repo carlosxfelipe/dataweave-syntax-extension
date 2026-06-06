@@ -1,0 +1,244 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "DataWeave",
+  "scopeName": "source.dataweave",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#objectKeys"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#selectors"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.dataweave",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.dataweave",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.dataweave",
+          "match": "^\\s*%dw\\b"
+        },
+        {
+          "name": "keyword.control.directive.dataweave",
+          "match": "^\\s*(output|input|import|var|fun|type|ns|---)\\b"
+        },
+        {
+          "match": "^\\s*(output|input)\\s+([\\w]+/[\\w.+-]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.dataweave"
+            },
+            "2": {
+              "name": "support.type.mime.dataweave"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.dataweave",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.dataweave",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.interpolation.dataweave",
+              "begin": "\\$\\(",
+              "end": "\\)",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.begin.dataweave"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.end.dataweave"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.dataweave",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.dataweave",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.dataweave",
+          "match": "\\b([0-9]+\\.?[0-9]*([eE][+-]?[0-9]+)?)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.dataweave",
+          "match": "\\b(if|else|do|unless|otherwise|case|is|match|using|then|when)\\b"
+        },
+        {
+          "name": "keyword.operator.word.dataweave",
+          "match": "\\b(and|or|not|as|default)\\b"
+        },
+        {
+          "name": "storage.type.dataweave",
+          "match": "\\b(fun|var|type|import|output|input|ns)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.dataweave",
+          "match": "\\b(String|Number|Boolean|Object|Array|Date|DateTime|LocalDateTime|LocalTime|Time|Period|TimeZone|Range|Regex|Null|Any|Nothing|Binary|Key|Namespace|Uri|Type)\\b"
+        }
+      ]
+    },
+    "objectKeys": {
+      "patterns": [
+        {
+          "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.dataweave"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.dataweave"
+            }
+          }
+        },
+        {
+          "begin": "\"",
+          "end": "\"\\s*(?=:)",
+          "name": "support.type.property-name.quoted.dataweave",
+          "patterns": [
+            {
+              "name": "constant.character.escape.dataweave",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b(fun)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.dataweave"
+            },
+            "2": {
+              "name": "entity.name.function.dataweave"
+            }
+          }
+        },
+        {
+          "name": "support.function.builtin.dataweave",
+          "match": "\\b(map|mapObject|filter|filterObject|reduce|pluck|groupBy|orderBy|distinctBy|flatten|flatMap|zip|unzip|sizeOf|isEmpty|isBlank|upper|lower|trim|capitalize|camelize|underscore|dasherize|pluralize|singularize|replace|splitBy|joinBy|substring|substringAfter|substringBefore|startsWith|endsWith|contains|indexOf|lastIndexOf|find|max|min|sum|avg|sqrt|abs|ceil|floor|round|mod|pow|random|randomInt|now|typeOf|read|write|readUrl|log|fail|keysOf|valuesOf|namesOf|entriesOf|with|update)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.call.dataweave",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.dataweave",
+          "match": "(\\+\\+|--|->|==|!=|~=|<=|>=|<|>|\\+|-|\\*|/|=|\\?|:|\\.\\.|\\||&)"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.dataweave",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.dataweave",
+          "match": "\\b(null)\\b"
+        }
+      ]
+    },
+    "selectors": {
+      "patterns": [
+        {
+          "name": "variable.language.special.dataweave",
+          "match": "\\b(payload|attributes|vars|p|now|message|flowVars|recordVars|sessionVars|inboundProperties|outboundProperties)\\b"
+        },
+        {
+          "match": "(\\.)([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.dataweave"
+            },
+            "2": {
+              "name": "variable.other.property.dataweave"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
