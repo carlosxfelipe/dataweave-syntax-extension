@@ -3,6 +3,7 @@
   "displayName": "DataWeave Syntax Highlighting",
   "description": "Syntax highlighting for MuleSoft DataWeave (.dwl) files.",
   "version": "0.0.1",
+  "icon": "icon.png",
   "publisher": "carlosxfelipe",
   "author": "Carlos Felipe Araújo",
   "license": "MIT",
