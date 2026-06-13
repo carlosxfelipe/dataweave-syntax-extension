@@ -1,5 +1,7 @@
 # DataWeave Syntax Highlighting
 
+🎉 **Now available on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=carlosxfelipe.dataweave-syntax)!**
+
 VS Code extension that adds **syntax highlighting** to MuleSoft **DataWeave** (`.dwl`) files.
 
 ## Features
